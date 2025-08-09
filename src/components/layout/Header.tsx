@@ -1,8 +1,11 @@
 import { FocusModeDialog } from "@/components/focus/FocusModeDialog";
 import { Input } from "@/components/ui/input";
-import { Search, PlayCircle } from "lucide-react";
+import { Search, PlayCircle, BarChart3, Moon, Sun } from "lucide-react";
+import { Link } from "react-router-dom";
+import { useTheme } from "next-themes";
 
 export function Header({ search, setSearch }: { search: string; setSearch: (v: string) => void }) {
+  const { theme, setTheme } = useTheme();
   return (
     <header className="w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="max-w-screen-2xl mx-auto px-4 h-14 flex items-center gap-3">
@@ -23,6 +26,18 @@ export function Header({ search, setSearch }: { search: string; setSearch: (v: s
           </div>
         </div>
         <div className="flex items-center gap-2">
+          <Link to="/analytics" className="text-sm inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-muted/60">
+            <BarChart3 className="size-4" /> Analytics
+          </Link>
+          <button
+            className="text-sm inline-flex items-center gap-1 px-2 py-1 rounded hover:bg-muted/60"
+            onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+            aria-label="Toggle theme"
+            title="Toggle theme"
+          >
+            {theme === "dark" ? <Sun className="size-4" /> : <Moon className="size-4" />}
+            Theme
+          </button>
           <FocusModeDialog />
         </div>
       </div>

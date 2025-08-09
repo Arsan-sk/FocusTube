@@ -57,6 +57,22 @@ export function FocusModeProvider({ children }: { children: React.ReactNode }) {
 
   const [lastSummary, setLastSummary] = useState<FocusHistoryEntry | null>(null);
 
+  // Restore persisted session on mount
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("focus_session");
+      if (!raw) return;
+      const saved = JSON.parse(raw) as FocusSession;
+      if (!saved || !saved.active || !saved.endTime) return;
+      // If session already expired, finalize as completed
+      if (Date.now() >= saved.endTime) {
+        setSession({ active: false, mode: "feasible", category: null, endTime: null, startedAt: null });
+        return;
+      }
+      setSession(saved);
+    } catch {}
+  }, []);
+
   const saveHistory = (entry: FocusHistoryEntry) => {
     try {
       const key = "focus_history";
@@ -118,6 +134,13 @@ export function FocusModeProvider({ children }: { children: React.ReactNode }) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [session.active, session.endTime]);
+
+  // Persist session changes
+  useEffect(() => {
+    try {
+      localStorage.setItem("focus_session", JSON.stringify(session));
+    } catch {}
+  }, [session]);
 
   const startFocus = (opts: StartFocusOptions) => {
     const end = Date.now() + opts.minutes * 60_000;

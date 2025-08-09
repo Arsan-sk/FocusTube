@@ -4,6 +4,7 @@ import { SidebarNav } from "@/components/layout/SidebarNav";
 import { VideoGrid } from "@/components/videos/VideoGrid";
 import { videos } from "@/data/seed";
 import { useFocusMode } from "@/components/focus/FocusModeProvider";
+import { CATEGORIES } from "@/data/seed";
 import { FocusModeBar } from "@/components/focus/FocusModeBar";
 
 const Index = () => {
@@ -34,6 +35,19 @@ const Index = () => {
             <h1 className="text-2xl font-semibold">Home</h1>
             <p className="text-sm text-muted-foreground">Browse recommended videos{active && focusCategory ? ` in ${focusCategory}` : ""}.</p>
           </header>
+          <div className="flex gap-2 flex-wrap mb-4">
+            {CATEGORIES.map((c) => (
+              <button
+                key={c}
+                className={`px-3 py-1.5 rounded-full border text-sm ${active && focusCategory === c ? 'bg-muted border-input' : 'hover:bg-muted/60'}`}
+                onClick={() => setSelectedCategory(c)}
+                disabled={active && focusCategory && focusCategory !== c}
+                title={active && focusCategory && focusCategory !== c ? `Locked to ${focusCategory}` : ''}
+              >
+                {c}
+              </button>
+            ))}
+          </div>
           <VideoGrid items={filtered} />
         </main>
       </div>
